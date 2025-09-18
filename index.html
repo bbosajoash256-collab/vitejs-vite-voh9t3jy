@@ -1,0 +1,99 @@
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { CheckCircle, Circle } from "lucide-react";
+
+export default function StudentDashboard() {
+  const students = [
+    { id: 1, name: "Manuella", grade: "Grade 5" },
+    { id: 2, name: "Sanyu", grade: "Grade 5" },
+    { id: 3, name: "Joshua", grade: "Grade 5" },
+    { id: 4, name: "Malaika", grade: "Grade 5" },
+    { id: 5, name: "Mia", grade: "Grade 5" },
+    { id: 6, name: "Alisha", grade: "Grade 5" },
+    { id: 7, name: "Innocent", grade: "Grade 5" },
+    { id: 8, name: "Brian", grade: "Grade 4" },
+    { id: 9, name: "Grace", grade: "Grade 4" },
+    { id: 10, name: "Joel", grade: "Grade 4" },
+    { id: 11, name: "Faith", grade: "Grade 4" },
+    { id: 12, name: "Liam", grade: "Grade 4" },
+    { id: 13, name: "Daniel", grade: "Grade 4" },
+    { id: 14, name: "Sarah", grade: "Grade 4" },
+    { id: 15, name: "Joy", grade: "Grade 4" },
+    { id: 16, name: "Ethan", grade: "Grade 4" },
+    { id: 17, name: "Anna", grade: "Grade 4" },
+    { id: 18, name: "John", grade: "Grade 4" },
+    { id: 19, name: "Chloe", grade: "Grade 4" },
+    { id: 20, name: "Paul", grade: "Grade 4" },
+  ];
+
+  const [goals, setGoals] = useState([
+    { text: "Finish Daily Goals", done: false },
+    { text: "Cross Out Completed Goals", done: false },
+    { text: "Maintain Silence", done: false },
+    { text: "Keep Office Organized", done: false },
+    { text: "Push in Chair Before Leaving", done: false },
+    { text: "Use Your Flag", done: false },
+  ]);
+
+  const toggleGoal = (index) => {
+    const updated = [...goals];
+    updated[index].done = !updated[index].done;
+    setGoals(updated);
+  };
+
+  const progress = (goals.filter((g) => g.done).length / goals.length) * 100;
+
+  return (
+    <div className="p-6 max-w-6xl mx-auto space-y-6">
+      <h1 className="text-4xl font-bold text-center mb-6">Student Dashboard</h1>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {students.map((student) => (
+          <Card key={student.id} className="p-4 rounded-2xl shadow-lg">
+            <CardContent className="space-y-4">
+              {/* Student Info */}
+              <div className="text-center">
+                <h2 className="text-2xl font-bold">{student.name}</h2>
+                <p className="text-gray-600">{student.grade}</p>
+                <p className="text-sm text-gray-400">ID: {student.id}</p>
+              </div>
+
+              {/* Daily Goals */}
+              <Progress value={progress} className="mb-2" />
+              <div className="grid gap-2">
+                {goals.map((goal, index) => (
+                  <Button
+                    key={index}
+                    onClick={() => toggleGoal(index)}
+                    className={`flex justify-between items-center w-full p-2 rounded-xl shadow ${goal.done ? "bg-green-200" : "bg-gray-100"}`}
+                  >
+                    <span className="text-sm">{goal.text}</span>
+                    {goal.done ? <CheckCircle className="text-green-700" /> : <Circle className="text-gray-400" />}
+                  </Button>
+                ))}
+              </div>
+
+              {/* Academic Progress */}
+              <div className="grid grid-cols-2 gap-2">
+                {["Math", "English", "Science", "Social Studies"].map((subject, i) => (
+                  <Card key={i} className="p-2 bg-yellow-100 text-center rounded-xl shadow">
+                    <h3 className="text-sm font-semibold">{subject}</h3>
+                    <p className="text-xs text-gray-600">PACE: 104{i + 1}</p>
+                    <Progress value={Math.random() * 100} />
+                  </Card>
+                ))}
+              </div>
+
+              {/* Teacher's Note */}
+              <div className="bg-pink-100 p-2 rounded-xl text-center">
+                <p className="text-xs italic">“Keep going {student.name}, you are doing great!”</p>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}
+
